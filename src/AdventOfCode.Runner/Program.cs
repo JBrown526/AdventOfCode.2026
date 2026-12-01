@@ -1,6 +1,6 @@
 ﻿using System.CommandLine;
 using AdventOfCode.Runner.Commands;
-using AdventOfCode.Solutions._2026;
+using AdventOfCode.Solutions.Y2026;
 
 namespace AdventOfCode.Runner;
 

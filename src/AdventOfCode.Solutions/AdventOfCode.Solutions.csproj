@@ -1,5 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+    <PropertyGroup>
+        <RootNamespace>AdventOfCode.Solutions</RootNamespace>
+    </PropertyGroup>
+
     <ItemGroup>
         <ProjectReference Include="..\AdventOfCode.Core\AdventOfCode.Core.csproj"/>
     </ItemGroup>
