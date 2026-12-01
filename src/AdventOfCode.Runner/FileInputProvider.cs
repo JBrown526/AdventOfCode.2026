@@ -9,12 +9,12 @@ public class FileInputProvider(string inputDirectory) : IInputProvider
         var path = Path.Combine(
             inputDirectory,
             year.ToString(),
-            $"dat{day:D2}.txt");
+            $"day{day:D2}.txt");
 
         if (!File.Exists(path))
         {
             throw new FileNotFoundException(
-                $"Input not found for {year}, day {day}",
+                $"Input not found for {year}, day {day:D2}",
                 path);
         }
 
