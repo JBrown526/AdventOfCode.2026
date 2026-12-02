@@ -6,13 +6,14 @@ public class Day01Tests
 {
     private const string ExampleInput = """
                                         1
-                                        1
                                         2
                                         2
                                         3
                                         3
                                         4
                                         5
+                                        5
+                                        6
                                         """;
 
     [Fact]
@@ -22,6 +23,16 @@ public class Day01Tests
 
         var result = puzzle.SolvePart1(ExampleInput);
 
-        Assert.Equal("6", result);
+        Assert.Equal("30", result);
+    }
+
+    [Fact]
+    public void PartTwo_ReturnsExpected()
+    {
+        var puzzle = new Day01();
+
+        var result = puzzle.SolvePart2(ExampleInput);
+
+        Assert.Equal("24", result);
     }
 }

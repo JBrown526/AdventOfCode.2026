@@ -1,4 +1,5 @@
 ﻿using AdventOfCode.Core;
+using AdventOfCode.Core.Utilities;
 
 namespace AdventOfCode.Solutions.Y2026;
 
@@ -9,17 +10,7 @@ public class Day01 : IPuzzle
     {
         var lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
-        Dictionary<string, int> partCount = [];
-
-        foreach (var line in lines)
-        {
-            if (!partCount.TryGetValue(line, out _))
-            {
-                partCount[line] = 0;
-            }
-
-            partCount[line]++;
-        }
+        var partCount = lines.GetFrequencies();
 
         return partCount
             .OrderByDescending(x => x.Value)
@@ -31,6 +22,15 @@ public class Day01 : IPuzzle
 
     public string SolvePart2(string input)
     {
-        throw new NotImplementedException();
+        var lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+        var partCount = lines.GetFrequencies();
+
+        return partCount
+            .OrderBy(x => x.Value)
+            .Take(3)
+            .Select(kvp => int.Parse(kvp.Key))
+            .Aggregate(1, (current, neededPart) => current * neededPart)
+            .ToString();
     }
 }
