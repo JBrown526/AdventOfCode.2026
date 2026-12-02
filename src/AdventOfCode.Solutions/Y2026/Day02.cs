@@ -26,7 +26,7 @@ public class Day02 : IPuzzle
         var currentPosition = 0;
         var frequencies = input.Select(GetInOrderPosition).GetFrequencies();
 
-        while (frequencies.Any())
+        while (frequencies.Count != 0)
         {
             var nextBest = frequencies.Keys.MaxBy(key => CalculateDistance(currentPosition, key));
             distance += CalculateDistance(currentPosition, nextBest);
