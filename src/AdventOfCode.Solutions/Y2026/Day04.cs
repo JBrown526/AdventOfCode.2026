@@ -10,46 +10,50 @@ public class Day04 : IPuzzle
 
     public string SolvePart1(string input)
     {
-        var lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var lines = input.Split('\n',
+            StringSplitOptions.RemoveEmptyEntries |
+            StringSplitOptions.TrimEntries);
 
-        var result = 0;
-        foreach (var line in lines)
-        {
-            var length = GetMinimumLength(line);
-            var requiredIndices = GetKnownIndices(line);
-
-            var buffer = ArrayPool<char>.Shared.Rent(line.Length);
-
-            try
-            {
-                while (!IsValidInstructionLength(line, requiredIndices, buffer.AsSpan(0, length)))
-                {
-                    length++;
-                }
-            }
-            finally
-            {
-                ArrayPool<char>.Shared.Return(buffer);
-            }
-
-            result += length;
-        }
-
-        return result.ToString();
+        return lines.Sum(GetMinimumInstructionLength).ToString();
     }
 
     public string SolvePart2(string input)
     {
-        var lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        var line = string.Join("", lines);
+        var lines = input.Split('\n',
+            StringSplitOptions.RemoveEmptyEntries |
+            StringSplitOptions.TrimEntries);
 
-        return SolvePart1(line);
+        return GetMinimumInstructionLength(string.Concat(lines)).ToString();
+    }
+
+    private static int GetMinimumInstructionLength(string input)
+    {
+        var length = GetMinimumLength(input);
+        var requiredIndices = GetKnownIndices(input);
+
+        var buffer = ArrayPool<char>.Shared.Rent(input.Length);
+
+        try
+        {
+            while (!IsValidInstructionLength(input, requiredIndices, buffer.AsSpan(0, length)))
+            {
+                length++;
+            }
+        }
+        finally
+        {
+            ArrayPool<char>.Shared.Return(buffer);
+        }
+
+        return length;
     }
 
     private static int[] GetKnownIndices(string input)
     {
         var count = 0;
-        Span<int> indexes = stackalloc int[input.Length];
+        var indexes = input.Length <= 1024 
+            ? stackalloc int[input.Length] 
+            : new int[input.Length];
 
         var startIndex = 0;
         var inputSpan = input.AsSpan();
