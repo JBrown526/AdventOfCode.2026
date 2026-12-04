@@ -54,22 +54,9 @@ public class Day03 : IPuzzle
     public string SolvePart2(string input)
     {
         var lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        
-        HashSet<Point> uncheckedPoints = [];
-        for (var y = 0; y < lines.Length; y++)
-        {
-            for (var x = 0; x < lines[0].Length; x++)
-            {
-                if (lines[y][x] != '#')
-                {
-                    continue;
-                }
-                
-                uncheckedPoints.Add(new Point(x, y));
-            }
-        }
-        
+
         var squares = 0;
+        var uncheckedPoints = GetPoints(lines);
         var allPoints = uncheckedPoints.ToArray();
         for (var i = 0; i < allPoints.Length; i++)
         {
@@ -85,22 +72,41 @@ public class Day03 : IPuzzle
                 {
                     continue;
                 }
-                
-                var thirdSide = secondSide.Rotate90Degrees(true);
-                var pointD = thirdSide.ApplyTo(pointC);
+
+                // point D is reachable from point A using the second side vector
+                var pointD = secondSide.ApplyTo(pointA);
                 if (!uncheckedPoints.Contains(pointD))
                 {
                     continue;
                 }
-                
+
                 // We know point A exists so no need to check it, we have a square.
                 squares++;
             }
-            
+
             // we've now checked point A, we don't want duplicates so remove it from consideration
             uncheckedPoints.Remove(pointA);
         }
 
         return squares.ToString();
+    }
+
+    private static HashSet<Point> GetPoints(string[] lines)
+    {
+        HashSet<Point> points = [];
+        for (var y = 0; y < lines.Length; y++)
+        {
+            for (var x = 0; x < lines[0].Length; x++)
+            {
+                if (lines[y][x] != '#')
+                {
+                    continue;
+                }
+
+                points.Add(new Point(x, y));
+            }
+        }
+
+        return points;
     }
 }
