@@ -1,0 +1,65 @@
+﻿using AdventOfCode.Solutions.Y2026;
+
+namespace AdventOfCode.Solutions.Tests.Y2026;
+
+public class Day04Tests
+{
+    [Theory]
+    [InlineData("rgbrgbrgbr", "3")]
+    [InlineData("r??r??r", "1")]
+    [InlineData("r??b??r", "2")]
+    [InlineData("o??v???y", "5")]
+    [InlineData("??bg?v??", "4")]
+    [InlineData("??b?????", "1")]
+    [InlineData("???", "1")]
+    [InlineData("""
+                rgbrgbrgbr
+                ?rv
+                o??v???y
+                ??bg?v??
+                ??b?????
+                ???
+                """, "16")]
+    public void PartOne_ReturnsExpected(string input, string expected)
+    {
+        var puzzle = new Day04();
+
+        var result = puzzle.SolvePart1(input);
+
+        Assert.Equal(expected, result);
+    }
+    
+    [Theory]
+    [InlineData("rgbrgbrgbr", "3")]
+    [InlineData("r??r??r", "1")]
+    [InlineData("r??b??r", "2")]
+    [InlineData("o??v???y", "5")]
+    [InlineData("??bg?v??", "4")]
+    [InlineData("??b?????", "1")]
+    [InlineData("???", "1")]
+    [InlineData("""
+                rro??
+                ?g
+                ?g???
+                ??r?????
+                ??g?
+                ??
+                yy?v?o
+                ???v
+                b?g??
+                ?y??v?or
+                ????r?o
+                ??
+                ?????
+                ?r??v?r
+                """, "16")]
+    [InlineData("rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r", "16")]
+    public void PartTwo_ReturnsExpected(string input, string expected)
+    {
+        var puzzle = new Day04();
+
+        var result = puzzle.SolvePart2(input);
+
+        Assert.Equal(expected, result);
+    }
+}
