@@ -25,6 +25,14 @@ public class Day07Tests
                 B is at 10185,13799
                 SHOVEL is between A and B
                 """, "10185,13798")]
+    [InlineData("""
+               A is at 1,1
+               SHOVEL is 1,1 from A
+               """, "2,2")]
+    [InlineData("""
+                A is at 1,1
+                A is 1,1 from SHOVEL
+                """, "0,0")]
     public void PartOne_ReturnsExpected(string input, string expected)
     {
         var solution = new Day07();
